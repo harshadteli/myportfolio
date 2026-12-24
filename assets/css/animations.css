@@ -1,0 +1,13 @@
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .75s cubic-bezier(.2,.75,.25,1), transform .75s cubic-bezier(.2,.75,.25,1); }
+.reveal.visible { opacity:1; transform:none; }
+.hero-copy.reveal { transition-delay:.08s; }
+.hero-visual.reveal { transition-delay:.18s; }
+@keyframes float { 0%,100%{transform:translateY(0) rotateY(-2deg)} 50%{transform:translateY(-14px) rotateY(3deg)} }
+@keyframes blink { 50%{opacity:0} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes navDropIn { from{opacity:0;transform:translateY(-16px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity:1; transform:none; transition:none; }
+  .portrait-shell, .cursor, .loader-orbit, .backend-loading-spinner { animation:none; }
+  .nav-links.open { animation:none; }
+}
