@@ -39,7 +39,7 @@ Harshad-Portfolio/
 
 ## 🚀 Portfolio Features
 
-![Frontend and Admin Features](./assets/images/portfolio-features.png)
+![Frontend and Admin Features](./assets/images/features.png)
 
 ## GitHub integration
 
