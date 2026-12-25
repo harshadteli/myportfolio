@@ -1,67 +1,53 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/admin.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body class="admin-body">
-  <section class="login-screen" id="loginScreen">
-    <form class="login-card" id="loginForm">
-      <a class="brand" href="index.html"><span class="brand-mark">HT</span><span>Portfolio Admin</span></a>
-      <h1>Welcome back</h1>
-      <p>Sign in to manage portfolio content.</p>
-      <label>Email or username<input type="text" name="username" autocomplete="username" required></label>
-      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-      <button class="button button-primary" type="submit">Sign In</button>
-      <p class="admin-status" style="background-color: aqua;" id="loginStatus" role="status"></p>
-      <a class="button button-secondary" href="index.html">Back to Portfolio</a>
-    </form>
-  </section>
-
-  <div class="admin-app" id="adminApp" hidden>
-    <aside class="admin-sidebar">
-      <a class="brand" href="index.html"><span class="brand-mark">HT</span><span>Admin</span></a>
-      <nav class="admin-nav" id="adminNav">
-        <button type="button" class="active" data-collection="Profile">Profile</button>
-        <button type="button" data-collection="Skills">Skills</button>
-        <button type="button" data-collection="Experience">Experience</button>
-        <button type="button" data-collection="Projects">Projects</button>
-        <button type="button" data-collection="Education">Education</button>
-        <button type="button" data-collection="Certificates">Certificates</button>
-        <button type="button" data-collection="Updates">Updates</button>
-        <button type="button" data-collection="Messages">Messages</button>
-      </nav>
-      <button class="admin-theme-toggle theme-toggle" type="button" aria-label="Switch theme">
-        <span class="theme-icon" aria-hidden="true">◐</span>
-        <span>Toggle theme</span>
-      </button>
-      <button class="button button-secondary" id="logoutButton" type="button">Sign Out</button>
-    </aside>
-    <main class="admin-main">
-      <header class="admin-header">
-        <div><p class="section-kicker">CONTENT MANAGEMENT</p><h1 id="adminTitle">Profile</h1></div>
-        <button class="button button-primary" id="addButton" type="button">Add Entry</button>
-      </header>
-      <div class="admin-status" id="adminStatus" role="status"></div>
-      <div class="admin-table-wrap"><table class="admin-table"><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div>
-    </main>
-  </div>
-
-  <dialog class="admin-dialog" id="entryDialog">
-    <form id="entryForm">
-      <header><h2 id="dialogTitle">Add entry</h2><button type="button" class="dialog-close" id="dialogClose" aria-label="Close">×</button></header>
-      <div class="dynamic-fields" id="dynamicFields"></div>
-      <footer><button class="button button-secondary" type="button" id="dialogCancel">Cancel</button><button class="button button-primary" type="submit">Save Entry</button></footer>
-    </form>
-  </dialog>
-
-  <script src="connect.js"></script>
-  <script src="assets/js/theme.js?v=3"></script>
-  <script src="assets/js/admin.js"></script>
-</body>
-</html>
+<section class="login-screen" id="loginScreen">
+ <form class="login-card" id="loginForm">
+  <span class="brand"><span class="brand-mark">HT</span>Portfolio Admin</span>
+  <h1>Welcome back</h1>
+  <label>Email or username<input name="username" autocomplete="username" required></label>
+  <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="button button-primary" type="submit">Sign in</button>
+  <p class="admin-status" id="loginStatus" role="status"></p>
+  <a class="button button-secondary" href="index.html">Back to portfolio</a>
+ </form>
+</section>
+<div class="admin-app" id="adminApp" hidden>
+ <aside class="admin-sidebar" id="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">HT</span>Admin</a>
+  <nav class="admin-nav" id="adminNav"></nav>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <div class="admin-content">
+  <header class="admin-navbar">
+   <button class="icon-button" id="menuButton" aria-label="Menu" aria-expanded="false">☰</button>
+   <h1 id="adminTitle">Dashboard</h1>
+   <input type="search" id="search" placeholder="Search entries" aria-label="Search entries">
+   <button class="theme-toggle" type="button"><span class="theme-icon">◐</span></button>
+   <a class="icon-button" href="index.html" target="_blank" aria-label="View site" title="View site">↗</a>
+   <button class="icon-button" id="logoutButton">Sign out</button>
+  </header>
+  <main class="admin-main">
+   <div class="toolbar"><p class="admin-status" id="adminStatus" role="status"></p>
+    <button class="button button-secondary" id="refreshButton">Refresh</button>
+    <button class="button button-primary" id="addButton">Add entry</button></div>
+   <div id="view"></div>
+  </main>
+ </div>
+</div>
+<dialog class="admin-dialog" id="entryDialog">
+ <form id="entryForm">
+  <header><h2 id="dialogTitle"></h2><button type="button" class="dialog-close" data-close aria-label="Close">×</button></header>
+  <div class="dynamic-fields" id="dynamicFields"></div>
+  <p class="admin-status error" id="formError"></p>
+  <footer><button class="button button-secondary" type="button" data-close>Close</button><button class="button button-primary" type="submit" id="saveButton">Save entry</button></footer>
+ </form>
+</dialog>
+<script src="connect.js"></script><script src="assets/js/theme.js?v=4"></script><script src="assets/js/admin.js?v=4"></script>
+</body></html>
