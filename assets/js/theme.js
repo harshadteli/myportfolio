@@ -30,3 +30,19 @@
     });
   });
 })();
+
+(() => {
+  const root = document.documentElement, list = ["indigo", "rose", "amber", "emerald"];
+  root.dataset.accent = localStorage.getItem("portfolio-accent") || "indigo";
+  document.querySelector(".accent-toggle")?.addEventListener("click", () => {
+    const next = list[(list.indexOf(root.dataset.accent) + 1) % list.length];
+    root.dataset.accent = next; localStorage.setItem("portfolio-accent", next);
+  });
+  if (matchMedia("(hover: hover)").matches) document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest?.(".skill-card,.project-card,.repo-card");
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${e.clientX - box.left}px`);
+    card.style.setProperty("--y", `${e.clientY - box.top}px`);
+  });
+})();

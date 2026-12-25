@@ -29,6 +29,8 @@
   ];
 
   let projects = fallbackProjects;
+  let current = "All";
+  document.getElementById("projectSearch")?.addEventListener("input", () => render(current));
 
   function escapeHtml(value) {
     const element = document.createElement("div");
@@ -37,9 +39,12 @@
   }
 
   function render(filter = "All") {
-    const visible = filter === "All" ? projects : projects.filter((project) => (project.category || "Other") === filter);
+    current = filter;
+    const query = (document.getElementById("projectSearch")?.value || "").trim().toLowerCase();
+    const visible = projects.filter((p) => (filter === "All" || (p.category || "Other") === filter) &&
+      `${p.title} ${p.description} ${(p.stack || []).join(" ")}`.toLowerCase().includes(query));
     if (!visible.length) {
-      grid.innerHTML = '<div class="loading-card">No projects are available in this category.</div>';
+      grid.innerHTML = '<div class="loading-card">No projects match. Try another search or category.</div>';
       return;
     }
     grid.innerHTML = visible.map((project) => {
@@ -78,7 +83,7 @@
         stack: Array.isArray(project.stack) ? project.stack : String(project.stack || "").split(",").map((item) => item.trim()).filter(Boolean)
       }));
     }
-    render();
+    render(current);
   }
 
   render();

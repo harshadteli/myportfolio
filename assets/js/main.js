@@ -1,6 +1,6 @@
 (() => {
   const loader = document.getElementById("pageLoader");
-  window.addEventListener("load", () => setTimeout(() => loader?.classList.add("hidden"), 350));
+  setTimeout(() => loader?.classList.add("hidden"), 700);
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
