@@ -13,7 +13,6 @@
     content="Harshad Teli, HarshTech, Software Developer, AI Enthusiast, Full Stack Developer, Data Analyst, Machine Learning, Python, Java, Web Development, Portfolio">
   <meta name="subject" content="Harshad Sanjay Teli Portfolio">
   <meta name="copyright" content="HarshTech Organization">
-  <meta name="google-site-verification" content="B3a3ZbAh_Xv1_U0zF5mqbKrUp80nEmUqpMu7ZdiwMQI" />
   <meta name="language" content="English">
   <meta name="robots" content="index,follow">
   <meta name="revised" content="Tuesday,DEC 29th,2026,8:45 pm">
@@ -31,7 +30,7 @@
   <meta name="category" content="Web Development">
   <meta name="coverage" content="Worldwide">
   <meta name="distribution" content="Global">
-  <link rel="favicon"
+  <link rel="icon"
     href="https://img.magnific.com/premium-photo/portrait-successful-programmer-game-developer-coder-guy-uses-computer-laptop-work-game-design-hacker-boy-generative-ai-gamer-headphones_117038-7596.jpg?semt=ais_hybrid&w=740&q=80"
     type="image/x-icon">
 
@@ -66,7 +65,7 @@
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="page-loader" id="pageLoader" aria-hidden="true">
-    <div class="loader-orbit"></div>
+    <div class="backend-loading-card"><span class="backend-loading-spinner" aria-hidden="true"></span><span>Please wait...</span></div>
   </div>
 
   <header class="site-header" id="top">
@@ -90,6 +89,7 @@
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
+        <button class="accent-toggle" type="button" aria-label="Change accent color" title="Change color"></button>
         <button class="theme-toggle" type="button" aria-label="Switch theme">
           <span class="theme-icon" aria-hidden="true">◐</span>
         </button>
@@ -155,7 +155,7 @@
         <div class="about-grid">
           <div class="about-photo reveal">
             <video src="assets/VIDEO/about.mp4" controls autoplay muted loop playsinline preload="metadata"
-              aria-hidden="true"></video>
+             ></video>
             <div class="portrait-placeholder" aria-hidden="true"><span>HT</span></div>
           </div>
 
@@ -279,6 +279,7 @@
           <button type="button" data-filter="Software Development">Software Development</button>
           <button type="button" data-filter="Other">Other</button>
         </div>
+        <input type="search" id="projectSearch" class="project-search" placeholder="Search projects" aria-label="Search projects">
         <div class="projects-grid" id="projectsGrid" aria-live="polite">
           <div class="loading-card">Loading projects...</div>
         </div>
