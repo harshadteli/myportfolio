@@ -1,5 +1,5 @@
 const GAS_CONFIG = {
-  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbz1VPPPnXuL9gZ0xghM8Nchk0roJIzd6ciua4ou-YU9S7dlVqMz-Kr8juZt03MAGQujyw/exec",
+  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbwzleF6UixAYbGgzwsK4AdJ9OJTmigy4RLyxKYWKPG8-QcvSw4ETSS4cpc5NGbk2zMxKQ/exec",
   TIMEOUT_MS: 15000
 };
 
@@ -13,7 +13,7 @@ function getBackendLoadingOverlay() {
   overlay = document.createElement("div");
   overlay.id = "backendLoadingOverlay";
   overlay.className = "backend-loading-overlay";
-  overlay.hidden = true;
+  overlay.popover = "manual";
   overlay.setAttribute("role", "status");
   overlay.setAttribute("aria-live", "polite");
   overlay.innerHTML = '<div class="backend-loading-card"><span class="backend-loading-spinner" aria-hidden="true"></span><span>Please wait...</span></div>';
@@ -25,7 +25,7 @@ function beginBackendLoading() {
   pendingBackendRequests += 1;
   if (pendingBackendRequests === 1) {
     loadingOverlayTimer = setTimeout(() => {
-      getBackendLoadingOverlay().hidden = false;
+      getBackendLoadingOverlay().showPopover?.();
     }, 120);
   }
 }
@@ -36,7 +36,7 @@ function endBackendLoading() {
     clearTimeout(loadingOverlayTimer);
     loadingOverlayTimer = null;
     const overlay = document.getElementById("backendLoadingOverlay");
-    if (overlay) overlay.hidden = true;
+    if (overlay?.matches(":popover-open")) overlay.hidePopover();
   }
 }
 
@@ -48,7 +48,7 @@ const PortfolioAPI = {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), GAS_CONFIG.TIMEOUT_MS);
-    const showLoading = options.showLoading !== false;
+    const showLoading = options.showLoading ?? method === "POST";
     if (showLoading) beginBackendLoading();
     try {
       const url = new URL(GAS_CONFIG.WEB_APP_URL);
