@@ -12,6 +12,8 @@
     const result = await PortfolioAPI.fetchUpdates();
     if (!result.ok || !Array.isArray(result.updates) || !result.updates.length) {
       updatesList.innerHTML = '<div class="loading-card">No published updates yet.</div>';
+      const heroLatestUpdate = document.getElementById("heroLatestUpdate");
+      if (heroLatestUpdate) heroLatestUpdate.querySelector("strong").textContent = "No updates yet";
       return;
     }
     const published = result.updates
@@ -19,7 +21,17 @@
       .sort((a, b) => new Date(b.date || b.publicationDate || 0) - new Date(a.date || a.publicationDate || 0));
     if (!published.length) {
       updatesList.innerHTML = '<div class="loading-card">No published updates yet.</div>';
+      const heroLatestUpdate = document.getElementById("heroLatestUpdate");
+      if (heroLatestUpdate) heroLatestUpdate.querySelector("strong").textContent = "No updates yet";
       return;
+    }
+    const latest = published[0];
+    const heroLatestUpdate = document.getElementById("heroLatestUpdate");
+    if (heroLatestUpdate) {
+      heroLatestUpdate.querySelector("strong").textContent = latest.title || "Portfolio update";
+      if (latest.url) heroLatestUpdate.href = latest.url;
+      heroLatestUpdate.target = latest.url ? "_blank" : "_self";
+      heroLatestUpdate.rel = latest.url ? "noopener" : "";
     }
     updatesList.innerHTML = published.map((update) => {
       const dateValue = update.date || update.publicationDate;
