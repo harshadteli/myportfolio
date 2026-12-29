@@ -89,6 +89,20 @@ button { cursor: pointer; }
 .hero { min-height:780px; display:flex; align-items:center; overflow:hidden; padding-top:120px; }
 .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:70px; }
 .eyebrow { display:flex; align-items:center; gap:9px; color:var(--muted); font-weight:700; font-size:14px; letter-spacing:.04em; }
+.vibe-coder-tag {
+  display:inline-flex;
+  align-items:center;
+  margin-left:4px;
+  padding:4px 9px;
+  border:1px solid rgba(50,213,198,.28);
+  border-radius:999px;
+  color:var(--accent-two);
+  background:rgba(50,213,198,.08);
+  font-size:12px;
+  line-height:1.4;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
 .status-dot { width:8px; height:8px; border-radius:50%; background:#53dda6; box-shadow:0 0 16px #53dda6; }
 .hero h1 { margin:18px 0 10px; font-family:"Manrope"; font-size:clamp(48px,7vw,82px); line-height:.98; letter-spacing:-.065em; }
 .typing-line { height:44px; color:var(--accent-two); font-family:"Manrope"; font-size:clamp(22px,3vw,32px); font-weight:700; }
@@ -108,8 +122,8 @@ button { cursor: pointer; }
 .social-row #profileLinkedinLink { color:#0a66c2; }
 .social-row #profileLinkedinLink:hover { color:#004182; }
 
-.hero-visual { position:relative; min-height:520px; display:grid; place-items:center; perspective:900px; }
-.portrait-shell { position:relative; z-index:2; width:min(420px,84%); aspect-ratio:1; border-radius:50%; padding:10px; background:linear-gradient(145deg,var(--accent),var(--accent-two),transparent 70%); box-shadow:var(--shadow),0 0 80px rgba(124,140,255,.14); animation:float 5s ease-in-out infinite; transition:transform .15s ease-out; }
+.hero-visual { position:relative; container-type:inline-size; min-height:520px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; perspective:900px; }
+.portrait-shell { position:relative; z-index:2; flex:0 0 auto; width:min(420px,84cqw); height:min(420px,84cqw); border-radius:50%; padding:10px; background:linear-gradient(145deg,var(--accent),var(--accent-two),transparent 70%); box-shadow:var(--shadow),0 0 80px rgba(124,140,255,.14); animation:float 5s ease-in-out infinite; transition:transform .15s ease-out; }
 .portrait-ring { position:relative; width:100%; height:100%; overflow:hidden; border:8px solid var(--bg); border-radius:50%; background:linear-gradient(135deg,var(--surface-solid),var(--bg-elevated)); }
 .portrait-ring img, .about-photo img, .about-photo video { width:100%; height:100%; object-fit:cover; }
 .portrait-placeholder { position:absolute; inset:0; display:none; place-items:center; background:radial-gradient(circle at 35% 30%,rgba(124,140,255,.28),transparent 36%),var(--bg-elevated); }
@@ -123,6 +137,26 @@ button { cursor: pointer; }
 .floating-chip small { color:var(--muted); font-size:13px; }
 .chip-top { right:-10px; top:100px; }
 .chip-bottom { left:-30px; bottom:90px; }
+.hero-latest-update {
+  position:relative;
+  z-index:3;
+  width:min(320px,84%);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px;
+  border:1px solid rgba(124,140,255,.32);
+  border-radius:16px;
+  background:linear-gradient(115deg,rgba(124,140,255,.14),var(--surface) 55%,rgba(50,213,198,.1));
+  box-shadow:var(--shadow),0 0 32px rgba(124,140,255,.1);
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+.hero-latest-update:hover { transform:translateY(-3px); border-color:rgba(50,213,198,.55); box-shadow:var(--shadow),0 0 36px rgba(50,213,198,.14); }
+.latest-update-mark { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border:1px solid rgba(50,213,198,.28); border-radius:12px; color:var(--accent-two); background:rgba(50,213,198,.1); font-size:20px; }
+.latest-update-content { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.hero-latest-update .latest-update-label { color:var(--accent-two); font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.hero-latest-update strong { overflow:hidden; color:var(--text); font-size:15px; line-height:1.35; text-overflow:ellipsis; white-space:nowrap; }
+.hero-latest-update small { color:var(--muted); font-size:12px; }
 
 .about-grid { display:grid; grid-template-columns:.78fr 1.22fr; gap:70px; align-items:center; }
 .about-photo { position:relative; height:470px; overflow:hidden; border:1px solid var(--border); border-radius:28px; background:var(--surface); }
