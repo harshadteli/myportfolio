@@ -3,9 +3,9 @@
   .hero { min-height:auto; }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns:1fr 1fr; gap:35px; }
   .hero-visual { min-height:430px; }
+  .chip-top { right:0; }.chip-bottom { left:0; }
   .skills-grid { grid-template-columns:repeat(2,1fr); }
   .projects-grid, .repo-grid { grid-template-columns:repeat(2,1fr); }
-  .chip-top { right:0; }.chip-bottom { left:0; }
 }
 @media (max-width: 760px) {
   .container { width:min(calc(100% - 32px),var(--container)); }
@@ -24,8 +24,9 @@
   .eyebrow, .hero-actions, .social-row { justify-content:center; }
   .hero-description { margin-inline:auto; }
   .hero-visual { min-height:420px; }
-  .portrait-shell { width:min(350px,78%); }
+  .portrait-shell { width:min(350px,78cqw); height:min(350px,78cqw); }
   .floating-chip { min-width:125px; }
+  .hero-latest-update { width:min(320px,84%); }
   .chip-top { top:70px; }.chip-bottom { bottom:50px; }
   .about-photo { height:390px; }
   .stats-grid { grid-template-columns:1fr; }
@@ -50,9 +51,10 @@
   .hero h1 { font-size:44px; }
   .hero-actions { display:grid; }
   .hero-actions .button { width:100%; }
-  .hero-visual { min-height:350px; }
+  .hero-visual { min-height:0; }
   .floating-chip { display:none; }
-  .portrait-shell { width:82%; }
+  .hero-latest-update { width:min(320px,84%); }
+  .portrait-shell { width:82cqw; height:82cqw; }
   .section-header h2 { font-size:38px; }
   .project-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; }
   .project-filters button { white-space:nowrap; }
